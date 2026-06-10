@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════ */
 
 import { getSettings, updateSettings, exportData, importData, resetAllData } from '../store.js';
-import { requestNotificationPermission } from '../notifications.js';
+import { requestNotificationPermission, sendNotification, startStreakMonitor, stopStreakMonitor } from '../notifications.js';
 import { showToast } from '../ui.js';
 import { navigate } from '../router.js';
 
@@ -114,14 +114,14 @@ export function renderSettings() {
   // Notifications toggle
   view.querySelector('#toggle-notifications').addEventListener('change', async (e) => {
     if (e.target.checked) {
-      const perm = await requestNotificationPermission();
-      if (perm !== 'granted') {
-        e.target.checked = false;
-        showToast('Notification permission denied', '⚠️');
-        return;
-      }
+      requestNotificationPermission();
     }
     updateSettings({ notificationsEnabled: e.target.checked });
+    if (e.target.checked) {
+      startStreakMonitor();
+    } else {
+      stopStreakMonitor();
+    }
     showToast(e.target.checked ? 'Reminders enabled' : 'Reminders disabled', '🔔');
   });
 
@@ -140,7 +140,6 @@ export function renderSettings() {
   view.querySelector('#btn-test-notification').addEventListener('click', async () => {
     const perm = await requestNotificationPermission();
     if (perm === 'granted') {
-      const { sendNotification } = await import('../notifications.js');
       sendNotification('🧪 Test Reminder', 'This is a test notification from StreakForge!');
       showToast('Test notification sent', '🔔');
     } else {

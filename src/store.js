@@ -10,7 +10,7 @@ const STORAGE_KEYS = {
   HISTORY: 'sf_history',
 };
 
-function getToday() {
+export function getToday() {
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, '0');

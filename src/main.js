@@ -53,11 +53,8 @@ initRouter('home');
 
 // ── Notification Permission & Monitor ──
 if (settings.notificationsEnabled) {
-  requestNotificationPermission().then((perm) => {
-    if (perm === 'granted') {
-      startStreakMonitor();
-    }
-  });
+  startStreakMonitor();
+  requestNotificationPermission();
 }
 
 // ── Register Service Worker (PWA) ──
